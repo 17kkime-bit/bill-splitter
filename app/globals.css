@@ -1,14 +1,31 @@
-/* Light theme only — intentionally no dark mode. */
-:root {
+/* Light theme (default). Dark theme is applied via data-theme="dark" on <html>. */
+:root,
+[data-theme="light"] {
   color-scheme: light;
   --bg: #f4f6f8;
   --card: #ffffff;
+  --input-bg: #ffffff;
   --text: #1c2430;
   --muted: #5d6b7a;
   --border: #d9e0e7;
   --accent: #0f766e;
+  --on-accent: #ffffff;
   --accent-soft: #e6f4f2;
   --danger: #b42318;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1419;
+  --card: #1a2129;
+  --input-bg: #11171d;
+  --text: #e6edf3;
+  --muted: #95a3b3;
+  --border: #2e3843;
+  --accent: #2dd4bf;
+  --on-accent: #062a26;
+  --accent-soft: #153a36;
+  --danger: #ff8a80;
 }
 
 * { box-sizing: border-box; }
@@ -53,7 +70,7 @@ input {
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--input-bg);
   color: var(--text);
 }
 input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
@@ -72,13 +89,13 @@ button {
   cursor: pointer;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: #fff;
+  background: var(--input-bg);
   color: var(--text);
   padding: 8px 14px;
 }
 button:hover { border-color: var(--accent); }
-button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button.link { border: none; background: none; color: var(--danger); padding: 8px; }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -97,3 +114,12 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .hint { color: var(--muted); font-size: 0.875rem; margin: 8px 0 0; }
 .error { color: var(--danger); font-size: 0.875rem; margin: 6px 0 0; }
+
+html, body, .card, input, button { transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+
+.header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.theme-toggle { white-space: nowrap; }
+/* Show the label for the theme you'd switch to. */
+.theme-toggle .to-light { display: none; }
+[data-theme="dark"] .theme-toggle .to-light { display: inline; }
+[data-theme="dark"] .theme-toggle .to-dark { display: none; }
